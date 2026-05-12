@@ -1,0 +1,420 @@
+<mxfile host="app.diagrams.net" modified="2024-01-01T00:00:00.000Z" agent="Claude" version="21.0.0" type="device">
+
+  <!-- =====================================================
+       Страница 1: Схема БД (структура узлов и рёбер)
+       ===================================================== -->
+  <diagram id="schema" name="Схема БД">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Заголовок -->
+        <mxCell id="title" value="Графовая БД: Книжный магазин — схема узлов и рёбер (Вариант 42)"
+          style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;"
+          vertex="1" parent="1">
+          <mxGeometry x="200" y="20" width="1200" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- ===================== УЗЛЫ ===================== -->
+
+        <!-- NODE: Buyers -->
+        <mxCell id="buyers" value="&lt;b&gt;Buyers (Покупатели)&lt;/b&gt;&lt;br/&gt;[NODE]&lt;hr/&gt;BuyerID INT PK&lt;br/&gt;FullName NVARCHAR(100)&lt;br/&gt;Email NVARCHAR(100)&lt;br/&gt;Phone NVARCHAR(20)&lt;br/&gt;City NVARCHAR(100)&lt;br/&gt;BirthDate DATE&lt;br/&gt;LoyaltyLevel NVARCHAR(50)"
+          style="shape=mxgraph.er.entity;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;verticalAlign=top;"
+          vertex="1" parent="1">
+          <mxGeometry x="60" y="350" width="210" height="190" as="geometry" />
+        </mxCell>
+
+        <!-- NODE: Publishers -->
+        <mxCell id="publishers" value="&lt;b&gt;Publishers (Издательства)&lt;/b&gt;&lt;br/&gt;[NODE]&lt;hr/&gt;PublisherID INT PK&lt;br/&gt;Name NVARCHAR(150)&lt;br/&gt;Country NVARCHAR(100)&lt;br/&gt;City NVARCHAR(100)&lt;br/&gt;Founded INT&lt;br/&gt;Website NVARCHAR(200)&lt;br/&gt;Specialization NVARCHAR(150)"
+          style="shape=mxgraph.er.entity;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;verticalAlign=top;"
+          vertex="1" parent="1">
+          <mxGeometry x="60" y="100" width="210" height="190" as="geometry" />
+        </mxCell>
+
+        <!-- NODE: Books -->
+        <mxCell id="books" value="&lt;b&gt;Books (Книги)&lt;/b&gt;&lt;br/&gt;[NODE]&lt;hr/&gt;BookID INT PK&lt;br/&gt;Title NVARCHAR(200)&lt;br/&gt;Author NVARCHAR(150)&lt;br/&gt;ISBN NVARCHAR(20)&lt;br/&gt;PublishYear INT&lt;br/&gt;Pages INT&lt;br/&gt;Price DECIMAL(8,2)&lt;br/&gt;Genre NVARCHAR(100)&lt;br/&gt;InStock INT"
+          style="shape=mxgraph.er.entity;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontSize=11;verticalAlign=top;"
+          vertex="1" parent="1">
+          <mxGeometry x="680" y="210" width="210" height="230" as="geometry" />
+        </mxCell>
+
+        <!-- NODE: Series -->
+        <mxCell id="series" value="&lt;b&gt;Series (Серии)&lt;/b&gt;&lt;br/&gt;[NODE]&lt;hr/&gt;SeriesID INT PK&lt;br/&gt;SeriesName NVARCHAR(150)&lt;br/&gt;Genre NVARCHAR(100)&lt;br/&gt;BooksCount INT&lt;br/&gt;IsCompleted BIT&lt;br/&gt;AgeRating NVARCHAR(10)"
+          style="shape=mxgraph.er.entity;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;verticalAlign=top;"
+          vertex="1" parent="1">
+          <mxGeometry x="1200" y="210" width="210" height="185" as="geometry" />
+        </mxCell>
+
+        <!-- ===================== РЁБРА ===================== -->
+
+        <!-- EDGE: Purchases (Buyers -> Books) -->
+        <mxCell id="purchases_e" value="&lt;b&gt;Purchases&lt;/b&gt;&lt;br/&gt;[EDGE: Buyers → Books]&lt;hr/&gt;PurchaseDate DATE&lt;br/&gt;Quantity INT&lt;br/&gt;TotalPrice DECIMAL(10,2)&lt;br/&gt;PaymentMethod NVARCHAR(50)&lt;br/&gt;Rating TINYINT"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;"
+          vertex="1" parent="1">
+          <mxGeometry x="360" y="360" width="210" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- EDGE: Publishes (Publishers -> Books) -->
+        <mxCell id="publishes_e" value="&lt;b&gt;Publishes&lt;/b&gt;&lt;br/&gt;[EDGE: Publishers → Books]&lt;hr/&gt;ContractDate DATE&lt;br/&gt;Edition INT&lt;br/&gt;PrintRun INT&lt;br/&gt;RoyaltyRate DECIMAL(4,2)"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;"
+          vertex="1" parent="1">
+          <mxGeometry x="360" y="120" width="210" height="135" as="geometry" />
+        </mxCell>
+
+        <!-- EDGE: BelongsTo (Books -> Series) -->
+        <mxCell id="belongsto_e" value="&lt;b&gt;BelongsTo&lt;/b&gt;&lt;br/&gt;[EDGE: Books → Series]&lt;hr/&gt;VolumeNumber INT&lt;br/&gt;AddedDate DATE"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;"
+          vertex="1" parent="1">
+          <mxGeometry x="960" y="245" width="185" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- EDGE: Subscribes (Buyers -> Series) -->
+        <mxCell id="subscribes_e" value="&lt;b&gt;Subscribes&lt;/b&gt;&lt;br/&gt;[EDGE: Buyers → Series]&lt;hr/&gt;SubscribeDate DATE&lt;br/&gt;Notifications BIT&lt;br/&gt;Status NVARCHAR(50)"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;"
+          vertex="1" parent="1">
+          <mxGeometry x="680" y="590" width="210" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- EDGE: Recommends (Buyers -> Buyers) -->
+        <mxCell id="recommends_e" value="&lt;b&gt;Recommends&lt;/b&gt;&lt;br/&gt;[EDGE: Buyers → Buyers]&lt;hr/&gt;RecommendDate DATE&lt;br/&gt;BookID INT&lt;br/&gt;Comment NVARCHAR(300)"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;"
+          vertex="1" parent="1">
+          <mxGeometry x="60" y="640" width="210" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- ===================== СТРЕЛКИ ===================== -->
+
+        <!-- Publishers -> Publishes -->
+        <mxCell id="a1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=none;"
+          edge="1" source="publishers" target="publishes_e" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- Publishes -> Books -->
+        <mxCell id="a2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.2;endArrow=block;endFill=1;strokeColor=#d6b656;"
+          edge="1" source="publishes_e" target="books" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Buyers -> Purchases -->
+        <mxCell id="a3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=none;"
+          edge="1" source="buyers" target="purchases_e" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- Purchases -> Books -->
+        <mxCell id="a4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.8;endArrow=block;endFill=1;strokeColor=#d6b656;"
+          edge="1" source="purchases_e" target="books" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Books -> BelongsTo -->
+        <mxCell id="a5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=none;"
+          edge="1" source="books" target="belongsto_e" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- BelongsTo -> Series -->
+        <mxCell id="a6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=block;endFill=1;strokeColor=#9673a6;"
+          edge="1" source="belongsto_e" target="series" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Buyers -> Subscribes -->
+        <mxCell id="a7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0;entryY=0.5;endArrow=none;"
+          edge="1" source="buyers" target="subscribes_e" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="165" y="580" />
+              <mxPoint x="165" y="650" />
+              <mxPoint x="640" y="650" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <!-- Subscribes -> Series -->
+        <mxCell id="a8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0;entryY=1;endArrow=block;endFill=1;strokeColor=#9673a6;"
+          edge="1" source="subscribes_e" target="series" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Buyers -> Recommends (self-loop) -->
+        <mxCell id="a9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=1;entryX=0;entryY=0;endArrow=none;"
+          edge="1" source="buyers" target="recommends_e" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- Recommends -> Buyers -->
+        <mxCell id="a10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0.3;entryY=1;endArrow=block;endFill=1;strokeColor=#6c8ebf;"
+          edge="1" source="recommends_e" target="buyers" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="320" y="700" />
+              <mxPoint x="320" y="800" />
+              <mxPoint x="125" y="800" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ===================== ЛЕГЕНДА ===================== -->
+        <mxCell id="leg_title" value="Условные обозначения:"
+          style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=13;fontStyle=1;"
+          vertex="1" parent="1">
+          <mxGeometry x="1060" y="550" width="240" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_node1" value="Узел (NODE)"
+          style="shape=mxgraph.er.entity;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;"
+          vertex="1" parent="1">
+          <mxGeometry x="1060" y="585" width="110" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_node2" value="Ребро (EDGE)"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;"
+          vertex="1" parent="1">
+          <mxGeometry x="1185" y="585" width="110" height="38" as="geometry" />
+        </mxCell>
+
+        <!-- CONNECTION CONSTRAINT подписи -->
+        <mxCell id="cc1" value="CONNECTION CONSTRAINT"
+          style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;fontStyle=2;fontColor=#666666;"
+          vertex="1" parent="1">
+          <mxGeometry x="1060" y="640" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="cc2" value="Buyers → Books (Purchases)&#xa;Publishers → Books (Publishes)&#xa;Books → Series (BelongsTo)&#xa;Buyers → Series (Subscribes)&#xa;Buyers → Buyers (Recommends)"
+          style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;fontColor=#444444;"
+          vertex="1" parent="1">
+          <mxGeometry x="1060" y="660" width="260" height="100" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <!-- =====================================================
+       Страница 2: Граф с реальными данными
+       ===================================================== -->
+  <diagram id="data" name="Данные графа">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Заголовок -->
+        <mxCell id="t0" value="Книжный магазин — граф с данными (Вариант 42)"
+          style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;"
+          vertex="1" parent="1">
+          <mxGeometry x="300" y="10" width="1000" height="35" as="geometry" />
+        </mxCell>
+
+        <!-- ========== ИЗДАТЕЛЬСТВА (зелёные эллипсы) ========== -->
+        <mxCell id="p1" value="🏢 Эксмо&#xa;Россия, 1991"
+          style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;"
+          vertex="1" parent="1"><mxGeometry x="40" y="100" width="150" height="55" as="geometry" /></mxCell>
+
+        <mxCell id="p2" value="🏢 АСТ&#xa;Россия, 1990"
+          style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;"
+          vertex="1" parent="1"><mxGeometry x="40" y="180" width="150" height="55" as="geometry" /></mxCell>
+
+        <mxCell id="p8" value="🏢 Росмэн&#xa;Россия, 1992"
+          style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;"
+          vertex="1" parent="1"><mxGeometry x="40" y="260" width="150" height="55" as="geometry" /></mxCell>
+
+        <mxCell id="p6" value="🏢 Penguin&#xa;Великобритания"
+          style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;"
+          vertex="1" parent="1"><mxGeometry x="40" y="340" width="150" height="55" as="geometry" /></mxCell>
+
+        <mxCell id="p9" value="🏢 Азбука&#xa;Россия, 1995"
+          style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;"
+          vertex="1" parent="1"><mxGeometry x="40" y="420" width="150" height="55" as="geometry" /></mxCell>
+
+        <!-- ========== КНИГИ (оранжевые прямоугольники) ========== -->
+        <mxCell id="b1" value="📖 Последнее желание&#xa;Сапковский | 599 ₽"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontSize=10;"
+          vertex="1" parent="1"><mxGeometry x="520" y="80" width="175" height="55" as="geometry" /></mxCell>
+
+        <mxCell id="b2" value="📖 Гарри Поттер&#xa;Роулинг | 749 ₽"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontSize=10;"
+          vertex="1" parent="1"><mxGeometry x="520" y="160" width="175" height="55" as="geometry" /></mxCell>
+
+        <mxCell id="b3" value="📖 Метро 2033&#xa;Глуховский | 499 ₽"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontSize=10;"
+          vertex="1" parent="1"><mxGeometry x="520" y="240" width="175" height="55" as="geometry" /></mxCell>
+
+        <mxCell id="b4" value="📖 Sapiens&#xa;Харари | 899 ₽"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontSize=10;"
+          vertex="1" parent="1"><mxGeometry x="520" y="320" width="175" height="55" as="geometry" /></mxCell>
+
+        <mxCell id="b6" value="📖 Задача трёх тел&#xa;Лю Цысинь | 799 ₽"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontSize=10;"
+          vertex="1" parent="1"><mxGeometry x="520" y="400" width="175" height="55" as="geometry" /></mxCell>
+
+        <mxCell id="b8" value="📖 Дюна&#xa;Герберт | 849 ₽"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontSize=10;"
+          vertex="1" parent="1"><mxGeometry x="520" y="480" width="175" height="55" as="geometry" /></mxCell>
+
+        <mxCell id="b9" value="📖 Основание&#xa;Азимов | 649 ₽"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontSize=10;"
+          vertex="1" parent="1"><mxGeometry x="520" y="560" width="175" height="55" as="geometry" /></mxCell>
+
+        <!-- ========== СЕРИИ (фиолетовые эллипсы) ========== -->
+        <mxCell id="s1" value="📚 Ведьмак&#xa;Фэнтези | 8 кн."
+          style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;fontStyle=1;"
+          vertex="1" parent="1"><mxGeometry x="1000" y="80" width="145" height="55" as="geometry" /></mxCell>
+
+        <mxCell id="s2" value="📚 Гарри Поттер&#xa;Дет. фэнтези | 7 кн."
+          style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;fontStyle=1;"
+          vertex="1" parent="1"><mxGeometry x="1000" y="160" width="145" height="55" as="geometry" /></mxCell>
+
+        <mxCell id="s3" value="📚 Метро 2033&#xa;Постапок. | 35 кн."
+          style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;fontStyle=1;"
+          vertex="1" parent="1"><mxGeometry x="1000" y="240" width="145" height="55" as="geometry" /></mxCell>
+
+        <mxCell id="s6" value="📚 Три тела&#xa;Науч. фант. | 3 кн."
+          style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;fontStyle=1;"
+          vertex="1" parent="1"><mxGeometry x="1000" y="320" width="145" height="55" as="geometry" /></mxCell>
+
+        <mxCell id="s8" value="📚 Дюна&#xa;Науч. фант. | 6 кн."
+          style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;fontStyle=1;"
+          vertex="1" parent="1"><mxGeometry x="1000" y="400" width="145" height="55" as="geometry" /></mxCell>
+
+        <mxCell id="s9" value="📚 Академия&#xa;Науч. фант. | 7 кн."
+          style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;fontStyle=1;"
+          vertex="1" parent="1"><mxGeometry x="1000" y="480" width="145" height="55" as="geometry" /></mxCell>
+
+        <!-- ========== ПОКУПАТЕЛИ (синие эллипсы) ========== -->
+        <mxCell id="bu1" value="👤 Соколов А.И.&#xa;Золото | Москва"
+          style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;fontStyle=1;"
+          vertex="1" parent="1"><mxGeometry x="1230" y="80" width="150" height="55" as="geometry" /></mxCell>
+
+        <mxCell id="bu2" value="👤 Кузнецова М.Д.&#xa;Платина | СПб"
+          style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;fontStyle=1;"
+          vertex="1" parent="1"><mxGeometry x="1230" y="160" width="150" height="55" as="geometry" /></mxCell>
+
+        <mxCell id="bu3" value="👤 Попов Д.А.&#xa;Серебро | Казань"
+          style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;fontStyle=1;"
+          vertex="1" parent="1"><mxGeometry x="1230" y="240" width="150" height="55" as="geometry" /></mxCell>
+
+        <mxCell id="bu6" value="👤 Морозова Е.Н.&#xa;Серебро | Краснодар"
+          style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;fontStyle=1;"
+          vertex="1" parent="1"><mxGeometry x="1230" y="320" width="150" height="55" as="geometry" /></mxCell>
+
+        <mxCell id="bu8" value="👤 Новикова О.Р.&#xa;Золото | Ростов"
+          style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;fontStyle=1;"
+          vertex="1" parent="1"><mxGeometry x="1230" y="400" width="150" height="55" as="geometry" /></mxCell>
+
+        <!-- ========== РЁБРА: Publishes (Издательство -> Книга) ========== -->
+        <mxCell id="ep1b1" value="Publishes&#xa;тираж 50 000" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#82b366;fontSize=9;" edge="1" source="p1" target="b1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ep1b4" value="Publishes&#xa;тираж 60 000" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#82b366;fontSize=9;" edge="1" source="p1" target="b4" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ep1b6" value="Publishes&#xa;тираж 40 000" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#82b366;fontSize=9;" edge="1" source="p1" target="b6" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ep2b3" value="Publishes&#xa;тираж 75 000" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#82b366;fontSize=9;" edge="1" source="p2" target="b3" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ep2b8" value="Publishes&#xa;тираж 35 000" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#82b366;fontSize=9;" edge="1" source="p2" target="b8" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ep8b2" value="Publishes&#xa;тираж 100 000" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#82b366;fontSize=9;" edge="1" source="p8" target="b2" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ep9b9" value="Publishes&#xa;тираж 25 000" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#82b366;fontSize=9;" edge="1" source="p9" target="b9" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- ========== РЁБРА: BelongsTo (Книга -> Серия) ========== -->
+        <mxCell id="eb1s1" value="BelongsTo&#xa;Том 1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#9673a6;fontSize=9;" edge="1" source="b1" target="s1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="eb2s2" value="BelongsTo&#xa;Том 1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#9673a6;fontSize=9;" edge="1" source="b2" target="s2" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="eb3s3" value="BelongsTo&#xa;Том 1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#9673a6;fontSize=9;" edge="1" source="b3" target="s3" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="eb6s6" value="BelongsTo&#xa;Том 1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#9673a6;fontSize=9;" edge="1" source="b6" target="s6" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="eb8s8" value="BelongsTo&#xa;Том 1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#9673a6;fontSize=9;" edge="1" source="b8" target="s8" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="eb9s9" value="BelongsTo&#xa;Том 1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#9673a6;fontSize=9;" edge="1" source="b9" target="s9" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- ========== РЁБРА: Subscribes (Покупатель -> Серия) ========== -->
+        <mxCell id="ebu1s1" value="Subscribes&#xa;Активна" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#6c8ebf;dashed=1;fontSize=9;" edge="1" source="bu1" target="s1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ebu2s2" value="Subscribes&#xa;Активна" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#6c8ebf;dashed=1;fontSize=9;" edge="1" source="bu2" target="s2" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ebu3s3" value="Subscribes&#xa;Активна" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#6c8ebf;dashed=1;fontSize=9;" edge="1" source="bu3" target="s3" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ebu6s6" value="Subscribes&#xa;Активна" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#6c8ebf;dashed=1;fontSize=9;" edge="1" source="bu6" target="s6" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ebu8s8" value="Subscribes&#xa;Активна" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#6c8ebf;dashed=1;fontSize=9;" edge="1" source="bu8" target="s8" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- ========== РЁБРА: Purchases (Покупатель -> Книга) ========== -->
+        <mxCell id="ebu1b1" value="Purchases ★5&#xa;599 ₽" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#d6b656;fontSize=9;exitX=0;exitY=0.5;entryX=1;entryY=0.2;" edge="1" source="bu1" target="b1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1210" y="107" /><mxPoint x="760" y="107" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ebu2b2" value="Purchases ★5&#xa;1498 ₽" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#d6b656;fontSize=9;exitX=0;exitY=0.5;entryX=1;entryY=0.2;" edge="1" source="bu2" target="b2" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1210" y="187" /><mxPoint x="760" y="187" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ebu3b3" value="Purchases ★4&#xa;499 ₽" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#d6b656;fontSize=9;exitX=0;exitY=0.5;entryX=1;entryY=0.2;" edge="1" source="bu3" target="b3" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1210" y="267" /><mxPoint x="760" y="267" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ebu6b6" value="Purchases ★5&#xa;799 ₽" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#d6b656;fontSize=9;exitX=0;exitY=0.5;entryX=1;entryY=0.2;" edge="1" source="bu6" target="b6" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1210" y="347" /><mxPoint x="760" y="427" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ebu8b8" value="Purchases ★4&#xa;849 ₽" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#d6b656;fontSize=9;exitX=0;exitY=0.5;entryX=1;entryY=0.2;" edge="1" source="bu8" target="b8" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1210" y="427" /><mxPoint x="760" y="507" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ========== РЁБРА: Recommends (Покупатель -> Покупатель) ========== -->
+        <mxCell id="erec1" value="Recommends&#xa;книга: Ведьмак" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#f0a30a;fontSize=9;" edge="1" source="bu1" target="bu3" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1420" y="107" /><mxPoint x="1420" y="267" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="erec2" value="Recommends&#xa;книга: Гарри Поттер" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#f0a30a;fontSize=9;" edge="1" source="bu2" target="bu6" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1430" y="187" /><mxPoint x="1430" y="347" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="erec3" value="Recommends&#xa;книга: Три тела" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#f0a30a;fontSize=9;" edge="1" source="bu6" target="bu1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1440" y="320" /><mxPoint x="1440" y="80" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ========== ЛЕГЕНДА ========== -->
+        <mxCell id="dleg" value="Условные обозначения:"
+          style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=12;fontStyle=1;"
+          vertex="1" parent="1">
+          <mxGeometry x="40" y="700" width="220" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="dl1" value="🏢 Издательство"
+          style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;"
+          vertex="1" parent="1"><mxGeometry x="40" y="730" width="130" height="38" as="geometry" /></mxCell>
+        <mxCell id="dl2" value="📖 Книга"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontSize=10;"
+          vertex="1" parent="1"><mxGeometry x="185" y="730" width="110" height="38" as="geometry" /></mxCell>
+        <mxCell id="dl3" value="📚 Серия"
+          style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;"
+          vertex="1" parent="1"><mxGeometry x="310" y="730" width="110" height="38" as="geometry" /></mxCell>
+        <mxCell id="dl4" value="👤 Покупатель"
+          style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;"
+          vertex="1" parent="1"><mxGeometry x="435" y="730" width="120" height="38" as="geometry" /></mxCell>
+
+        <mxCell id="dl5" value="─── Publishes / BelongsTo"
+          style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;fontColor=#82b366;"
+          vertex="1" parent="1"><mxGeometry x="40" y="778" width="230" height="20" as="geometry" /></mxCell>
+        <mxCell id="dl6" value="- - - Subscribes"
+          style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;fontColor=#6c8ebf;"
+          vertex="1" parent="1"><mxGeometry x="40" y="798" width="230" height="20" as="geometry" /></mxCell>
+        <mxCell id="dl7" value="─── Purchases"
+          style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;fontColor=#d6b656;"
+          vertex="1" parent="1"><mxGeometry x="40" y="818" width="230" height="20" as="geometry" /></mxCell>
+        <mxCell id="dl8" value="─── Recommends"
+          style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;fontColor=#f0a30a;"
+          vertex="1" parent="1"><mxGeometry x="40" y="838" width="230" height="20" as="geometry" /></mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+</mxfile>
